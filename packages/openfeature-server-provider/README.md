@@ -54,7 +54,14 @@ const provider = createConfidenceServerProvider({
 
 ## Timeout
 
-The timeout option is used to set the timeout for the network request to the Confidence backend. When the timeout is reached, default values will be returned.
+The `timeout` option defines the maximum time (in milliseconds) to wait for network requests to the Confidence backend. When the timeout is reached, default values will be returned.
+
+This value is intentionally required and should be chosen based on your application's context.
+
+- Use lower timeout values for latency-sensitive request paths
+- Use higher timeout values for background or batch processes
+
+Providing an explicit timeout helps avoid unintended behavior in production environments, where implicit defaults may not be suitable for all use cases.
 
 ## Configuring Apply
 

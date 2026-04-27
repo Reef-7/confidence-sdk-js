@@ -2,20 +2,24 @@ import { Provider } from '@openfeature/server-sdk';
 import { ConfidenceServerProvider } from './ConfidenceServerProvider';
 import { Confidence } from '@spotify-confidence/sdk';
 
-// Region for Confidence API requests. 
-// Default region is used when not specified
-export type Region = 'eu' | 'us';
-
 /**
  * Factory Options for Confidence Server Provider
  * @public */
 export type ConfidenceProviderFactoryOptions = {
-  region?: Region;
+  region?: 'eu' | 'us';
   fetchImplementation?: typeof fetch;
   clientSecret: string;
-  // Timeout for network requests in milliseconds.
-  // Defaults to an internal SDK value if not provided
-  timeout?: number;
+  /**
+* Timeout in milliseconds for network requests.
+*
+* Note: This value is intentionally required.
+* The appropriate timeout is highly context-dependent:
+* - Latency-sensitive request paths may require lower timeouts
+* - Background or batch processes may tolerate higher values
+*
+* Choosing an explicit timeout helps avoid unintended behavior in production.
+*/
+  timeout: number;
   /** Sets an alternative resolve url */
   resolveBaseUrl?: string;
   /** Sets an alternative apply url */
@@ -43,12 +47,8 @@ export function createConfidenceServerProvider(
     // telemetry library tagging is not applied when passing a pre-built Confidence instance
     return new ConfidenceServerProvider(confidenceOrOptions);
   }
-
-  const DEFAULT_TIMEOUT = 5000;
-
   const confidence = Confidence.create({
     ...confidenceOrOptions,
-    timeout: confidenceOrOptions.timeout ?? DEFAULT_TIMEOUT,
     environment: 'backend',
     library: 'openfeature',
   });
