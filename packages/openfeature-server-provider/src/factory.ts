@@ -9,6 +9,16 @@ export type ConfidenceProviderFactoryOptions = {
   region?: 'eu' | 'us';
   fetchImplementation?: typeof fetch;
   clientSecret: string;
+  /**
+* Timeout in milliseconds for network requests.
+*
+* Note: This value is intentionally required.
+* The appropriate timeout is highly context-dependent:
+* - Latency-sensitive request paths may require lower timeouts
+* - Background or batch processes may tolerate higher values
+*
+* Choosing an explicit timeout helps avoid unintended behavior in production.
+*/
   timeout: number;
   /** Sets an alternative resolve url */
   resolveBaseUrl?: string;
